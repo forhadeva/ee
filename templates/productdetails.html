@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details — SkyBloom</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+        :root {
+            --bg: #ffffff;
+            --ink: #0f172a;
+            --muted: #6b7280;
+            --sky: #38bdf8;
+            --sky2: #0ea5e9;
+            --skysoft: #e6f6ff;
+            --border: rgba(15, 23, 42, .10);
+            --shadow: 0 14px 35px rgba(2, 132, 199, .12);
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #fff 0%, var(--skysoft) 55%, #fff 100%);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin-inline: auto;
+        }
+
+        /* HEADER */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, .8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 0;
+        }
+
+        .logo {
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 20px;
+            /* Reduced size */
+            color: var(--ink);
+            white-space: nowrap;
+            /* Prevent wrapping */
+        }
+
+        .logo span {
+            color: var(--sky2);
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--muted);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--sky2);
+        }
+
+        /* PRODUCT LAYOUT */
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding: 60px 0;
+            align-items: center;
+        }
+
+        .product-image {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            display: grid;
+            place-items: center;
+            font-size: 150px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            height: 500px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .product-info h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .price-tag {
+            font-size: 28px;
+            color: var(--sky2);
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .price-tag s {
+            font-size: 18px;
+            color: var(--muted);
+            font-weight: 400;
+            margin-left: 10px;
+        }
+
+        .description-section {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .description-section h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+
+        .description-section p {
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* OPTIONS */
+        .options-group {
+            margin-bottom: 24px;
+        }
+
+        .label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .options-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            border: 2px solid var(--border);
+            background: white;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--ink);
+        }
+
+        .option-btn:hover {
+            border-color: var(--sky);
+        }
+
+        .option-btn.active {
+            border-color: var(--sky2);
+            background: var(--skysoft);
+            color: var(--sky2);
+        }
+
+        /* ACTIONS */
+        .actions {
+            margin-top: 40px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sky) 0%, var(--sky2) 100%);
+            color: white;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, .25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(2, 132, 199, .35);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 2px solid var(--sky2);
+            color: var(--sky2);
+        }
+
+        .btn-outline:hover {
+            background: var(--skysoft);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 30px 0;
+            }
+
+            .product-image {
+                height: 300px;
+                font-size: 100px;
+            }
+
+            .product-info h1 {
+                font-size: 32px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #0f172a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            z-index: 100;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav">
+            <a href="{{ url_for('home') }}" class="back-btn">← Back to Shop</a>
+            <a class="logo" href="{{ url_for('home') }}"><span>MT ONLINE SHOP</span></a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="product-container" id="productContainer">
+            <div class="product-image">
+                <div style="font-size: 100px;">{{ product.emoji }}</div>
+            </div>
+
+            <div class="product-info">
+                <h1>{{ product.name }}</h1>
+                <div class="price-tag" id="displayPrice">
+                    {% if product.old_price %}<s>${{ "%.2f"|format(product.old_price) }}</s> {% endif %}${{
+                    "%.2f"|format(product.price) }}
+                </div>
+
+                <div class="description-section">
+                    <h3>Description</h3>
+                    <p>{{ product.description or '' }}</p>
+                </div>
+
+                <div class="options-group">
+                    <span class="label">Choose Duration</span>
+                    <div class="options-grid" id="durationOptions">
+                        <button class="option-btn active" onclick="selectDuration('1 Month', this)">1 Month</button>
+                        <button class="option-btn" onclick="selectDuration('3 Months', this)">3 Months</button>
+                        <button class="option-btn" onclick="selectDuration('6 Months', this)">6 Months</button>
+                        <button class="option-btn" onclick="selectDuration('1 Year', this)">1 Year</button>
+                    </div>
+                </div>
+
+                <div class="options-group">
+                    <span class="label">Account Type</span>
+                    <div class="options-grid" id="accountOptions">
+                        <button class="option-btn active" onclick="selectType('Personal', this)">Personal</button>
+                        <button class="option-btn" onclick="selectType('Shared', this)">Shared</button>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-outline" onclick="addToCart()">Add to Cart</button>
+                    <button class="btn btn-primary" onclick="buyNow()">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Added to cart!</div>
+
+    <script>
+        const product = {{ product.to_dict() | tojson }};
+        let selectedDuration = "1 Month";
+        let selectedType = "Personal";
+
+        function selectDuration(dur, btn) {
+            selectedDuration = dur;
+            document.querySelectorAll('#durationOptions .option-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function selectType(type, btn) {
+            selectedType = type;
+            document.querySelectorAll('#accountOptions .option-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function addToCart() {
+            // Save to localStorage
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const existing = cart.find(i => i.id === product.id);
+            if (existing) existing.qty++;
+            else cart.push({
+                id: product.id,
+                name: product.name,
+                emoji: product.emoji,
+                price: product.price,
+                old_price: product.old_price, // Use backend field name
+                qty: 1
+            });
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        function buyNow() {
+            const params = new URLSearchParams();
+            params.set('product', product.name);
+            params.set('price', product.price);
+            params.set('duration', selectedDuration);
+            params.set('type', selectedType);
+            window.location.href = "{{ url_for('checkout') }}?" + params.toString();
+        }
+    </script>
+</body>
+
+</html>

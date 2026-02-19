@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyBloom — Checkout</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+    :root {
+      --ink: #0f172a;
+      --muted: #6b7280;
+      --sky: #38bdf8;
+      --sky2: #0ea5e9;
+      --skysoft: #e6f6ff;
+      --border: rgba(15, 23, 42, .10);
+      --shadow: 0 14px 35px rgba(2, 132, 199, .12);
+      --radius: 18px;
+      --white: rgba(255, 255, 255, .92);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff 0%, var(--skysoft) 55%, #fff 100%);
+      color: var(--ink);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 22px;
+    }
+
+    .logo span {
+      color: var(--sky2)
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .icon {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .9);
+      padding: 9px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, .08);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--sky2);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    /* Page */
+    .page-head {
+      padding: 22px 0 10px;
+      text-align: center;
+    }
+
+    .page-head h1 {
+      font-size: 34px;
+    }
+
+    .page-head p {
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 16px;
+      padding: 14px 0 40px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Cart list */
+    .cart-head {
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(56, 189, 248, .08);
+    }
+
+    .cart-head b {
+      font-size: 16px;
+    }
+
+    .clear {
+      border: 1px solid rgba(14, 165, 233, .25);
+      background: rgba(255, 255, 255, .9);
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .clear:hover {
+      background: rgba(56, 189, 248, .12);
+    }
+
+    .items {
+      padding: 10px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid rgba(15, 23, 42, .08);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .9);
+      margin-bottom: 10px;
+      box-shadow: 0 10px 22px rgba(2, 132, 199, .07);
+    }
+
+    .thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, .12), rgba(255, 255, 255, .8));
+      border: 1px solid rgba(14, 165, 233, .18);
+      font-size: 28px;
+    }
+
+    .meta h3 {
+      font-size: 16px;
+    }
+
+    .meta p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .meta .price-line {
+      margin-top: 6px;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .meta .price {
+      color: var(--sky2);
+      font-weight: 800;
+    }
+
+    .meta s {
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .qty {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      border: 1px solid rgba(14, 165, 233, .22);
+      background: rgba(255, 255, 255, .95);
+      padding: 6px 8px;
+      border-radius: 14px;
+    }
+
+    .qbtn {
+      width: 30px;
+      height: 30px;
+      border-radius: 12px;
+      border: 1px solid rgba(14, 165, 233, .22);
+      background: rgba(56, 189, 248, .10);
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .qbtn:hover {
+      background: rgba(56, 189, 248, .18);
+    }
+
+    .qty input {
+      width: 36px;
+      text-align: center;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .remove {
+      border: none;
+      background: transparent;
+      color: #ef4444;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    /* Summary */
+    .summary {
+      padding: 16px;
+    }
+
+    .summary h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(15, 23, 42, .12);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .row b {
+      color: var(--ink)
+    }
+
+    .row.total {
+      border-bottom: none;
+      padding-top: 14px;
+      font-size: 18px;
+    }
+
+    .row.total b {
+      color: var(--sky2)
+    }
+
+    .promo {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .promo input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .95);
+      padding: 10px 12px;
+      border-radius: 14px;
+      outline: none;
+    }
+
+    .promo input:focus {
+      border-color: rgba(14, 165, 233, .35);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, .15);
+    }
+
+    .apply {
+      border: 1px solid rgba(14, 165, 233, .25);
+      background: rgba(56, 189, 248, .12);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .apply:hover {
+      background: rgba(56, 189, 248, .18);
+    }
+
+    .pay {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--sky) 0%, var(--sky2) 100%);
+      border-color: transparent;
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.02)
+    }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, .9);
+    }
+
+    .btn.ghost:hover {
+      border-color: rgba(14, 165, 233, .35);
+    }
+
+    .note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .toast {
+      margin-top: 10px;
+      display: none;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(14, 165, 233, .25);
+      background: rgba(56, 189, 248, .12);
+      color: #075985;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="{{ url_for('home') }}"><span>MT ONL</span>INE SHOP</a>
+      <div class="nav-right">
+        <a class="icon" href="{{ url_for('home') }}">← Back</a>
+        <div class="icon">Cart <span class="badge" id="countBadge">0</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page-head">
+    <h1>CART</h1>
+    <p>Review your items, apply promo, then place order ✅</p>
+  </div>
+
+  <main class="container grid">
+    <!-- LEFT: Cart -->
+    <section class="card">
+      <div class="cart-head">
+        <b>Your Cart</b>
+        <button class="clear" id="clearBtn">Clear Cart</button>
+      </div>
+
+      <div class="items" id="items"></div>
+    </section>
+
+    <!-- RIGHT: Summary -->
+    <aside class="card">
+      <div class="summary">
+        <h2>Order Summary</h2>
+
+        <div class="row"><span>Subtotal</span><b id="subtotal">$0.00</b></div>
+        <div class="row"><span>Delivery</span><b id="delivery">$0.00</b></div>
+        <div class="row"><span>Discount</span><b id="discount">$0.00</b></div>
+        <div class="row total"><span>Total</span><b id="total">$0.00</b></div>
+
+        <div class="promo">
+          <input id="promoInput" placeholder="Promo code (try: SKY10)" />
+          <button class="apply" id="applyPromo">Apply</button>
+        </div>
+
+        <div class="toast" id="toast"></div>
+
+        <div class="pay">
+          <button class="btn primary" id="checkoutBtn">Place Order</button>
+          <button class="btn ghost" id="saveBtn">Save for Later</button>
+        </div>
+
+        <p class="note">
+          Demo checkout page. Payment integration চাইলে (bKash / Nagad) UI + backend flow add করা যাবে।
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // Demo cart items (later: you can load from localStorage / backend)
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+    const itemsEl = document.getElementById("items");
+    const subtotalEl = document.getElementById("subtotal");
+    const deliveryEl = document.getElementById("delivery");
+    const discountEl = document.getElementById("discount");
+    const totalEl = document.getElementById("total");
+    const countBadge = document.getElementById("countBadge");
+    const promoInput = document.getElementById("promoInput");
+    const toast = document.getElementById("toast");
+
+    let promoDiscount = 0;
+
+    function money(n) { return "$" + n.toFixed(2); }
+
+    function calc() {
+      const count = cart.reduce((a, i) => a + i.qty, 0);
+      countBadge.textContent = count;
+
+      const subtotal = cart.reduce((a, i) => a + (i.price * i.qty), 0);
+
+      // Delivery rule (demo): subtotal >= 40 => free, else 3.50
+      const delivery = subtotal === 0 ? 0 : (subtotal >= 40 ? 0 : 3.50);
+
+      // Promo discount amount
+      const discount = promoDiscount > 0 ? Math.min(subtotal * promoDiscount, subtotal) : 0;
+
+      const total = Math.max((subtotal + delivery - discount), 0);
+
+      subtotalEl.textContent = money(subtotal);
+      deliveryEl.textContent = money(delivery);
+      discountEl.textContent = "-" + money(discount);
+      totalEl.textContent = money(total);
+    }
+
+    function render() {
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `
+          <div style="padding:18px;color:#6b7280;text-align:center;">
+            Cart is empty 😅<br><br>
+            <a href="{{ url_for('home') }}" style="color:#0ea5e9;font-weight:800;">Go shop now →</a>
+          </div>
+        `;
+        promoDiscount = 0;
+        calc();
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="item" data-id="${item.id}">
+          <div class="thumb">${item.emoji}</div>
+
+          <div class="meta">
+            <h3>${item.name}</h3>
+            <p>Premium item • Sky theme</p>
+            <div class="price-line">
+              <span class="price">${money(item.price)}</span>
+              <s>${money(item.old_price || item.old || 0)}</s>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="qty">
+              <button class="qbtn dec">-</button>
+              <input value="${item.qty}" readonly />
+              <button class="qbtn inc">+</button>
+            </div>
+            <button class="remove">Remove</button>
+          </div>
+        </div>
+      `).join("");
+
+      // Bind events
+      itemsEl.querySelectorAll(".item").forEach(row => {
+        const id = Number(row.dataset.id);
+
+        row.querySelector(".inc").addEventListener("click", () => {
+          cart = cart.map(it => it.id === id ? ({ ...it, qty: it.qty + 1 }) : it);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          render(); calc();
+        });
+
+        row.querySelector(".dec").addEventListener("click", () => {
+          cart = cart.map(it => it.id === id ? ({ ...it, qty: Math.max(1, it.qty - 1) }) : it);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          render(); calc();
+        });
+
+        row.querySelector(".remove").addEventListener("click", () => {
+          cart = cart.filter(it => it.id !== id);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          render(); calc();
+        });
+      });
+
+      calc();
+    }
+
+    // Clear cart
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      cart = [];
+      localStorage.setItem('cart', JSON.stringify(cart));
+      render();
+    });
+
+    // Promo apply
+    document.getElementById("applyPromo").addEventListener("click", () => {
+      const code = promoInput.value.trim().toUpperCase();
+
+      toast.style.display = "block";
+
+      if (code === "SKY10") {
+        promoDiscount = 0.10;
+        toast.textContent = "Promo applied ✅ 10% discount!";
+      } else if (code === "FREESHIP") {
+        promoDiscount = 0; // keep discount 0, but we can show message
+        toast.textContent = "Promo noted ✅ Free shipping works when subtotal ≥ $40 (demo rule).";
+      } else if (code === "") {
+        promoDiscount = 0;
+        toast.textContent = "Type a promo code first 🙂 (Try: SKY10)";
+      } else {
+        promoDiscount = 0;
+        toast.textContent = "Invalid promo code ❌ (Try: SKY10)";
+      }
+      calc();
+      setTimeout(() => (toast.style.display = "none"), 2200);
+    });
+
+    // Checkout buttons (demo)
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (cart.length === 0) return alert("Cart empty 😅");
+      window.location.href = "{{ url_for('checkout') }}";
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      alert("Saved for later ✅ (Demo)");
+    });
+
+    // init
+    render();
+  </script>
+</body>
+
+</html>

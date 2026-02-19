@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Poppins, sans-serif;
+    }
+
+    :root {
+      --bg: #f4f9ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: rgba(2, 6, 23, .12);
+      --soft: rgba(2, 6, 23, .06);
+      --primary: #0ea5e9;
+      --primary2: #2563eb;
+      --ok: #22c55e;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 450px at 10% 0%, rgba(14, 165, 233, .18), transparent 60%),
+        radial-gradient(900px 450px at 90% 10%, rgba(34, 197, 94, .14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 26px auto;
+      padding: 0 12px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 16px;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+      border: 1px solid var(--soft);
+    }
+
+    /* ✅ NEW: Customer section styling (theme-friendly) */
+    .section {
+      background: linear-gradient(135deg, rgba(14, 165, 233, .10), rgba(34, 197, 94, .08));
+      border: 1px solid rgba(14, 165, 233, .18);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -110px;
+      top: -120px;
+      background: radial-gradient(circle, rgba(14, 165, 233, .22), rgba(255, 255, 255, 0) 60%);
+    }
+
+    .section h2 {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0;
+      color: var(--text);
+      letter-spacing: .2px;
+    }
+
+    .section p {
+      margin-top: 4px;
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Labels */
+    label {
+      font-weight: 700;
+      margin-top: 12px;
+      display: block;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    /* Inputs */
+    input {
+      width: 100%;
+      padding: 12px 12px;
+      margin-top: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      background: rgba(248, 250, 252, .95);
+      outline: none;
+      transition: .18s ease;
+    }
+
+    input:focus {
+      background: #fff;
+      border-color: rgba(14, 165, 233, .85);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, .14);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    @media (max-width:420px) {
+      .row {
+        flex-direction: column;
+      }
+    }
+
+    /* Payment Buttons */
+    .payment {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .payment button {
+      flex: 1;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      background: #fff;
+      font-weight: 800;
+      transition: .18s ease;
+    }
+
+    .payment button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px rgba(15, 23, 42, .10);
+    }
+
+    .payment button.active {
+      border-color: rgba(14, 165, 233, .85);
+      background: linear-gradient(135deg, rgba(14, 165, 233, .18), rgba(34, 197, 94, .12));
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, .12);
+      color: var(--text);
+    }
+
+    /* Copy Button Row */
+    .copy-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .copy-wrap input {
+      margin-top: 0;
+    }
+
+    .copy-btn {
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: .18s ease;
+    }
+
+    .copy-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(14, 165, 233, .7);
+      box-shadow: 0 12px 22px rgba(15, 23, 42, .10);
+    }
+
+    /* Hint Note */
+    .small-note {
+      font-size: 12.5px;
+      color: #14532d;
+      margin-top: 8px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, .10);
+      border: 1px solid rgba(34, 197, 94, .18);
+    }
+
+    /* ✅ NEW: Order summary (small + professional) */
+    .summary {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(14, 165, 233, .18);
+      background: linear-gradient(135deg, rgba(14, 165, 233, .06), rgba(255, 255, 255, .9));
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .summary-top b {
+      font-size: 14px;
+      letter-spacing: .2px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: #075985;
+      background: rgba(14, 165, 233, .10);
+      border: 1px solid rgba(14, 165, 233, .18);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-top: 1px dashed rgba(2, 6, 23, .10);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .sum-row:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .sum-row span:last-child {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .sum-total {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(2, 6, 23, .08);
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+    }
+
+    .sum-total b {
+      color: var(--primary2);
+    }
+
+    /* Primary button */
+    .btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color: #fff;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      transition: .18s ease;
+      box-shadow: 0 16px 34px rgba(37, 99, 235, .22);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 42px rgba(37, 99, 235, .28);
+    }
+
+    /* Secondary */
+    .btn2 {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 800;
+      transition: .18s ease;
+    }
+
+    .btn2:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px rgba(15, 23, 42, .10);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="card">
+
+      <!-- ✅ Changed: Customer info design (theme-based) -->
+      <div class="section">
+        <h2>Customer Info</h2>
+        <p>Fill your details, choose payment, then submit order via WhatsApp ✅</p>
+      </div>
+
+      <label>Name</label>
+      <input id="name" placeholder="Your name">
+
+      <div class="row">
+        <div style="flex:1">
+          <label>WhatsApp</label>
+          <input id="phone" placeholder="01XXXXXXXXX">
+        </div>
+
+        <div style="flex:1">
+          <label>Email</label>
+          <input id="email" placeholder="you@email.com">
+        </div>
+      </div>
+
+      <label>Payment</label>
+      <div class="payment">
+        <button class="active" onclick="setPay(this,'bKash')">bKash</button>
+        <button onclick="setPay(this,'Nagad')">Nagad</button>
+        <button onclick="setPay(this,'Rocket')">Rocket</button>
+      </div>
+
+      <label>Send Money To (Merchant)</label>
+      <div class="copy-wrap">
+        <input id="merchant" value="01XXXXXXXXX" readonly>
+        <button class="copy-btn" onclick="copyMerchant()">Copy</button>
+      </div>
+      <div class="small-note" id="payHint">✅ bKash Send Money করে এই নাম্বারে পাঠান</div>
+
+      <div class="row">
+        <div style="flex:1">
+          <label>Txn ID</label>
+          <input id="txnid" placeholder="Transaction ID">
+        </div>
+
+        <div style="flex:1">
+          <label>Amount</label>
+          <input id="amount" placeholder="e.g. 499">
+        </div>
+      </div>
+
+      <!-- ✅ NEW: Order Summary -->
+      <div class="summary">
+        <div class="summary-top">
+          <b>Order Summary</b>
+          <span class="tag" id="planTag">Digital</span>
+        </div>
+
+        <div class="sum-row">
+          <span>Product</span>
+          <span id="sumProduct">Digital Product</span>
+        </div>
+
+        <div class="sum-row">
+          <span>Duration</span>
+          <span id="sumDuration">1 Month</span>
+        </div>
+
+        <div class="sum-row">
+          <span>Price</span>
+          <span id="sumPrice">$9.99</span>
+        </div>
+
+        <div class="sum-total">
+          <span>Total</span>
+          <b id="sumTotal">$9.99</b>
+        </div>
+      </div>
+
+      <button class="btn" onclick="order()">Place Order</button>
+      <button class="btn2" onclick="history.back()">Back</button>
+
+    </div>
+  </div>
+
+  <script>
+    let method = "bKash";
+
+    /* ===== Load Settings from LocalStorage ===== */
+    let settings = {
+      waAdmin: "8801XXXXXXXXX", // Default fallback
+      merchants: {
+        bKash: "01973885957",
+        Nagad: "01973885957",
+        Rocket: "01973885957"
+      }
+    };
+
+    try {
+      const raw = localStorage.getItem("SB_ADMIN_DB_v2");
+      if (raw) {
+        const db = JSON.parse(raw);
+        if (db.settings) {
+          // Merge with defaults to ensure all keys exist
+          settings.waAdmin = db.settings.waAdmin || settings.waAdmin;
+          if (db.settings.merchants) {
+            settings.merchants = { ...settings.merchants, ...db.settings.merchants };
+          }
+        }
+      }
+    } catch (e) {
+      console.error("Failed to load settings:", e);
+    }
+
+    const merchantNumbers = settings.merchants;
+
+    /* ✅ Order Summary data (optional query params)
+       Example:
+       checkout.html?product=ChatGPT%20Premium&duration=1%20Year&price=49.99&tag=Subscription
+    */
+    const params = new URLSearchParams(location.search);
+    let productName = params.get("product");
+    let duration = params.get("duration") || "1 Month";
+    let price = Number(params.get("price") || 0);
+    let tag = params.get("tag") || "Digital";
+
+    // Cart Fallback
+    if (!productName) {
+      try {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        if (cart.length > 0) {
+          productName = `Cart (${cart.length} items)`;
+          // Calculate total with simple logic matching cart.html (ignoring delivery logic for now or adding it)
+          const subtotal = cart.reduce((a, b) => a + (b.price * b.qty), 0);
+          price = subtotal; // Simplicity
+          duration = "Mixed";
+          tag = "Bulk";
+        } else {
+          productName = "No Product Selected";
+          price = 0;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.getElementById("sumProduct").textContent = productName;
+    document.getElementById("sumDuration").textContent = duration;
+    document.getElementById("sumPrice").textContent = "$" + price.toFixed(2);
+    document.getElementById("sumTotal").textContent = "$" + price.toFixed(2);
+    document.getElementById("planTag").textContent = tag;
+
+    function setPay(btn, m) {
+      document.querySelectorAll(".payment button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      method = m;
+
+      // Use dynamic merchant number
+      document.getElementById("merchant").value = merchantNumbers[m] || "—";
+
+      const hint = document.getElementById("payHint");
+      hint.textContent = `✅ ${m} Send Money করে এই নাম্বারে পাঠান`;
+    }
+
+    function copyMerchant() {
+      const merchantInput = document.getElementById("merchant");
+      merchantInput.select();
+      merchantInput.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(merchantInput.value);
+      showCustomAlert("Merchant number copied ✅");
+    }
+
+    function order() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const txn = document.getElementById("txnid").value.trim();
+      const amount = document.getElementById("amount").value.trim();
+      const merchant = document.getElementById("merchant").value.trim();
+
+      if (!name || !phone || !txn) {
+        showCustomAlert("Name, WhatsApp, TxnID required ✅");
+        return;
+      }
+
+      const msg =
+        `New Order ✅
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+
+Product: ${productName}
+Duration: ${duration}
+Price: $${price.toFixed(2)}
+
+Payment: ${method}
+Send Money To: ${merchant}
+Txn ID: ${txn}
+Amount: ${amount || "N/A"}
+`;
+
+      // SQL: Redirect to configured WhatsApp number
+      // Ensure number has no special chars for URL
+      const waNum = settings.waAdmin.replace(/[^0-9]/g, "");
+      window.open("https://wa.me/" + waNum + "?text=" + encodeURIComponent(msg));
+    }
+
+    /* initial load: bKash number set */
+    document.getElementById("merchant").value = merchantNumbers.bKash;
+  </script>
+
+  <script src="{{ url_for('static', filename='js/custom-modal.js') }}"></script>
+</body>
+
+</html>

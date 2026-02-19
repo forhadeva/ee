@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login-style.css') }}">
+</head>
+
+<body>
+
+    <div class="sparkle-container"></div>
+    <div class="container">
+        <!-- Floating Blue Bubbles inside Card -->
+        <div class="bubble b-1"></div>
+        <div class="bubble b-2"></div>
+        <div class="bubble b-3"></div>
+        <div class="bubble b-4"></div>
+        <div class="bubble b-5"></div>
+
+        <!-- Sign In Form -->
+        <div class="form-box" id="signinbox">
+            <div class="header-content">
+                <h2>Welcome</h2>
+                <p class="subtitle">Here you log in securely</p>
+                <img src="https://img.freepik.com/free-vector/sitting-reading-concept-illustration_114360-8535.jpg"
+                    alt="Login Illustration" class="hero-img">
+            </div>
+
+            <div class="input-minimal">
+                <input type="email" placeholder="Email" required>
+            </div>
+
+            <div class="input-minimal">
+                <input type="password" id="loginPass" placeholder="Password" required>
+                <i class="fa-solid fa-eye-slash toggle-pass" id="toggleLogin"></i>
+            </div>
+
+            <button class="btn btn-primary" onclick="handleLogin()">Log In</button>
+            <button class="btn btn-outline" onclick="toggle()">Sign Up</button>
+
+        </div>
+
+        <!-- Sign Up Form -->
+        <div class="form-box" id="signupbox" style="display: none;">
+            <div class="header-content">
+                <h2>Sign up</h2>
+                <p class="subtitle">Create an account, It's free</p>
+                <!-- Changed to a blue-themed illustration -->
+                <div class="image-wrapper">
+                    <img src="https://img.freepik.com/free-vector/privacy-policy-concept-illustration_114360-7853.jpg"
+                        alt="Register Illustration" class="hero-img">
+                    <!-- Specific Decorations -->
+                    <div class="decor star-yellow s-1"></div>
+                    <div class="decor asterisk-blue s-2"></div>
+                    <div class="decor star-pink s-3"></div>
+                    <div class="decor asterisk-grey s-4"></div>
+                </div>
+            </div>
+
+            <div class="input-minimal">
+                <input type="email" placeholder="Email" required>
+            </div>
+
+            <div class="input-minimal">
+                <input type="password" id="regPass" placeholder="Password" required>
+                <i class="fa-solid fa-eye-slash toggle-pass" id="toggleReg"></i>
+            </div>
+
+            <div class="input-minimal">
+                <input type="password" id="regConfirmPass" placeholder="Confirm Password" required>
+                <i class="fa-solid fa-eye-slash toggle-pass" id="toggleRegConfirm"></i>
+            </div>
+
+            <button class="btn btn-primary" onclick="handleSignup()">Sign Up</button>
+            <p class="footer-text">Already gave an account? <a onclick="toggle()">Log In</a></p>
+        </div>
+
+    </div>
+    <script src="{{ url_for('static', filename='js/login-script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/custom-modal.js') }}"></script>
+    <script>
+        function handleLogin() {
+            const email = document.querySelector('#signinbox input[type="email"]').value;
+            if (email) {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', email.split('@')[0]); // Mock name from email
+                window.location.href = "{{ url_for('home') }}";
+            } else {
+                showCustomAlert('Please enter an email address.');
+            }
+        }
+
+        function handleSignup() {
+            const email = document.querySelector('#signupbox input[type="email"]').value;
+            if (email) {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', email.split('@')[0]); // Mock name from email
+                window.location.href = "{{ url_for('home') }}";
+            } else {
+                showCustomAlert('Please enter an email address.');
+            }
+        }
+    </script>
+</body>
+
+</html>
